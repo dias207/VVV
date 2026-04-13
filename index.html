@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberReserve UI Kit - Full Code</title>
+    <style>
+        /* 1. НЕГІЗГІ ПАРАМЕТРЛЕР МЕН ТҮСТЕР (Figma Styles) */
+        :root {
+            --primary: #BBFF00;
+            /* Неонды лайм (Акценттер үшін) */
+            --bg-main: #0A0A0A;
+            /* Нағыз қара (Фон) */
+            --bg-card: #161616;
+            /* Күңгірт сұр (Блоктар) */
+            --text-white: #FFFFFF;
+            /* Ақ мәтін */
+            --text-dim: #A0A0A0;
+            /* Көмекші мәтін */
+            --accent-red: #FF4B4B;
+            /* Қателіктер үшін */
+            --border-radius: 12px;
+            --transition: 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        h1 {
+            font-size: 48px;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 2. ТҮСТЕР ПАЛИТРАСЫНЫҢ ВИЗУАЛЫ */
+        .color-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 150px;
+            height: 100px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #333;
+        }
+
+        /* 3. ТИПОГРАФИКА (Text Styles) */
+        .typo-sample {
+            margin-bottom: 20px;
+        }
+
+        .t-h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .t-h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .t-body {
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .t-caption {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        /* 4. БАТЫРМАЛАР (Buttons) */
+        .component-box {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(187, 255, 0, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        /* 5. ЕНГІЗУ ӨРІСТЕРІ (Inputs) */
+        .input-group {
+            position: relative;
+            width: 320px;
+        }
+
+        .input-ui {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-card);
+            border: 1px solid #333;
+            border-radius: var(--border-radius);
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-ui:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(187, 255, 0, 0.2);
+        }
+
+        /* 6. КАРТОЧКА (Card Component) */
+        .ui-card {
+            width: 280px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: var(--transition);
+        }
+
+        .ui-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 160px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>CyberReserve UI Kit</h1>
+
+        <section>
+            <h2>01. Түстер (Colors)</h2>
+            <div class="color-grid">
+                <div class="color-swatch" style="background: var(--primary); color: #000;">Primary #BBFF00</div>
+                <div class="color-swatch" style="background: var(--bg-card);">Card BG #161616</div>
+                <div class="color-swatch" style="background: var(--bg-main); border: 1px solid #444;">Main BG #0A0A0A
+                </div>
+                <div class="color-swatch" style="background: var(--text-dim);">Gray #A0A0A0</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>02. Типографика (Typography)</h2>
+            <div class="typo-sample t-h1">Display Header 40px</div>
+            <div class="typo-sample t-h2">Sub Header 28px</div>
+            <div class="typo-sample t-body">Мәтін корпусы 16px. Бұл компьютер клубының брондау жүйесіне арналған негізгі
+                қаріп.</div>
+            <div class="typo-sample t-caption">Caption / Ұсақ мәтін 12px</div>
+        </section>
+
+        <section>
+            <h2>03. Батырмалар (Buttons)</h2>
+            <div class="component-box">
+                <button class="btn btn-primary">Брондау</button>
+                <button class="btn btn-outline">Толығырақ</button>
+                <button class="btn btn-disabled">Бос орын жоқ</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>04. Енгізу өрісі (Input)</h2>
+            <div class="component-box">
+                <div class="input-group">
+                    <input type="text" class="input-ui" placeholder="Логин немесе Email">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>05. Карточка (Components)</h2>
+            <div class="ui-card">
+                <div class="card-img">IMAGE PLACEHOLDER</div>
+                <div class="card-info">
+                    <div class="card-title">VIP Zone #4</div>
+                    <div class="t-caption" style="margin-bottom: 15px;">RTX 4090 • 144Hz • 32GB RAM</div>
+                    <button class="btn btn-primary" style="width: 100%; padding: 10px;">Таңдау</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+
+</html>
